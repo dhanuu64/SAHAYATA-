@@ -1,0 +1,981 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sahayata | Student Support Portal</title>
+
+<style>
+:root {
+  --bg:#EEF2F8;
+  --white:#FFFFFF;
+  --heading:#687FA8;
+  --text:#53627A;
+  --muted:#929EB2;
+  --primary:#8299C2;
+  --hover:#7189B5;
+  --green:#80A995;
+  --lavender:#A18DBB;
+  --border:#E2E8F1;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+
+header {
+  background:white;
+  padding:16px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 12px rgba(50,70,100,.06);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--heading);
+}
+
+.logo span {color:var(--green);}
+
+nav {
+  display:flex;
+  gap:22px;
+}
+
+nav button {
+  border:none;
+  background:none;
+  color:var(--text);
+  font-size:15px;
+  cursor:pointer;
+}
+
+nav button:hover {color:var(--primary);}
+
+.container {
+  width:86%;
+  max-width:1150px;
+  margin:auto;
+  padding:35px 0;
+}
+
+.page {display:none;}
+.page.active {display:block;}
+
+.hero {
+  background:linear-gradient(120deg,#DCE6F5,#E9E4F3);
+  padding:48px 35px;
+  border-radius:22px;
+  margin-bottom:32px;
+}
+
+.hero h1 {
+  color:var(--heading);
+  font-size:32px;
+  margin-bottom:12px;
+}
+
+.hero p {max-width:650px;}
+
+.section-title {
+  color:var(--heading);
+  font-size:23px;
+  margin-bottom:18px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:24px;
+  box-shadow:0 4px 15px rgba(50,70,100,.04);
+}
+
+.feature-card {
+  cursor:pointer;
+  transition:.2s;
+}
+
+.feature-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 7px 20px rgba(50,70,100,.10);
+}
+
+.feature-icon {
+  font-size:30px;
+  margin-bottom:10px;
+}
+
+.card h3 {
+  color:var(--heading);
+  margin-bottom:8px;
+}
+
+.card p {
+  font-size:14px;
+}
+
+button.primary {
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:9px;
+  padding:11px 20px;
+  cursor:pointer;
+  margin-top:16px;
+  font-size:14px;
+}
+
+button.primary:hover {background:var(--hover);}
+
+button.secondary {
+  background:#E8EDF6;
+  color:var(--heading);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 20px;
+  cursor:pointer;
+  margin-top:16px;
+  font-size:14px;
+}
+
+.form-card {
+  max-width:650px;
+  margin:auto;
+}
+
+.form-card h2 {
+  color:var(--heading);
+  margin-bottom:8px;
+}
+
+.description {
+  margin-bottom:22px;
+  color:var(--muted);
+}
+
+label {
+  display:block;
+  margin-top:15px;
+  margin-bottom:6px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  background:#FAFBFD;
+  color:var(--text);
+  font-size:14px;
+  outline:none;
+}
+
+input:focus,select:focus,textarea:focus {
+  border-color:var(--primary);
+}
+
+.button-row {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+
+.info-box {
+  background:#F1F5FA;
+  border-radius:12px;
+  padding:16px;
+  margin-top:18px;
+}
+
+.result-item {
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.result-item strong {color:var(--heading);}
+
+.tag {
+  display:inline-block;
+  background:#E6F0EA;
+  color:#638D76;
+  padding:5px 12px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:12px;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:30px;
+}
+
+/* AI ASSISTANT */
+
+.ai-card {
+  max-width:850px;
+  margin:auto;
+  padding:0;
+  overflow:hidden;
+}
+
+.ai-header {
+  background:linear-gradient(120deg,#DCE6F5,#E9E4F3);
+  padding:23px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.ai-icon {
+  width:48px;
+  height:48px;
+  background:white;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:26px;
+}
+
+.ai-header h2 {
+  color:var(--heading);
+  margin:0;
+}
+
+.ai-header p {
+  color:var(--text);
+  font-size:12px;
+}
+
+.online {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  margin-right:5px;
+}
+
+.chat-area {
+  height:400px;
+  overflow-y:auto;
+  padding:20px;
+  background:#F8FAFD;
+}
+
+.chat-message {
+  max-width:85%;
+  padding:13px 16px;
+  border-radius:13px;
+  margin-bottom:14px;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.bot-message {
+  background:white;
+  border:1px solid var(--border);
+  border-top-left-radius:3px;
+}
+
+.user-message {
+  background:#E5ECF7;
+  margin-left:auto;
+  border-top-right-radius:3px;
+}
+
+.message-label {
+  display:block;
+  color:var(--heading);
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.suggestions {
+  padding:15px 20px;
+  background:white;
+  border-top:1px solid var(--border);
+}
+
+.suggestions p {
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.suggestion-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.suggestion {
+  border:1px solid var(--border);
+  background:#F7F9FC;
+  color:var(--heading);
+  border-radius:20px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.suggestion:hover {
+  background:#E8EDF6;
+}
+
+.chat-input-area {
+  display:flex;
+  gap:10px;
+  padding:15px 20px;
+  background:white;
+  border-top:1px solid var(--border);
+}
+
+.chat-input-area input {
+  flex:1;
+  min-width:0;
+}
+
+.send-btn {
+  border:none;
+  background:var(--primary);
+  color:white;
+  border-radius:10px;
+  padding:0 20px;
+  cursor:pointer;
+}
+
+.send-btn:hover {background:var(--hover);}
+
+.ai-note {
+  font-size:12px;
+  color:var(--muted);
+  padding:12px 20px;
+  background:white;
+}
+
+@media(max-width:700px) {
+  header {padding:14px 5%;}
+  .logo {font-size:21px;}
+  nav {gap:12px;}
+  nav button {font-size:13px;}
+  .container {width:90%;padding:25px 0;}
+  .grid {grid-template-columns:1fr;}
+  .hero {padding:30px 22px;}
+  .hero h1 {font-size:26px;}
+  .chat-area {height:380px;}
+  .chat-input-area {padding:12px;}
+  .send-btn {padding:0 14px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Sahayata<span>.</span></div>
+  <nav>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('profile')">My Profile</button>
+  </nav>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="home" class="page active">
+
+<div class="hero">
+  <h1>Welcome to Sahayata</h1>
+  <p>
+    Your student support platform. Discover educational support,
+    government schemes and employment opportunities through
+    one simple platform.
+  </p>
+  <button class="primary" onclick="showPage('profile')">
+    Create My Profile
+  </button>
+</div>
+
+<h2 class="section-title">Explore Our Services</h2>
+
+<div class="grid">
+
+<div class="card feature-card"
+onclick="openFeature('Educational Support')">
+  <div class="feature-icon">🎓</div>
+  <h3>Educational Support</h3>
+  <p>Explore scholarships, educational assistance and student support.</p>
+  <button class="primary">Explore</button>
+</div>
+
+<div class="card feature-card"
+onclick="openFeature('Government Scheme Finder')">
+  <div class="feature-icon">🏛️</div>
+  <h3>Government Scheme Finder</h3>
+  <p>Discover government schemes and assistance programmes.</p>
+  <button class="primary">Explore</button>
+</div>
+
+<div class="card feature-card"
+onclick="openFeature('Employment Opportunities')">
+  <div class="feature-icon">💼</div>
+  <h3>Employment Opportunities</h3>
+  <p>Find information about jobs, internships and skill development.</p>
+  <button class="primary">Explore</button>
+</div>
+
+<div class="card feature-card"
+onclick="openFeature('AI Chatbot')">
+  <div class="feature-icon">🤖</div>
+  <h3>AI Assistant</h3>
+  <p>Get personalised assistance with education, schemes and opportunities.</p>
+  <button class="primary">Open AI Assistant</button>
+</div>
+
+</div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+<div class="card form-card">
+<h2>Create Your Profile</h2>
+<p class="description">Enter your details to personalise your Sahayata experience.</p>
+
+<form id="profileForm">
+
+<label>Full Name</label>
+<input id="profileName" type="text" required>
+
+<label>State</label>
+<select id="profileState" required>
+<option value="">Select your state</option>
+<option>Karnataka</option>
+<option>Andhra Pradesh</option>
+<option>Telangana</option>
+<option>Tamil Nadu</option>
+<option>Kerala</option>
+<option>Maharashtra</option>
+<option>Other</option>
+</select>
+
+<label>Education Level</label>
+<select id="profileEducation" required>
+<option value="">Select education</option>
+<option>School</option>
+<option>PUC / 12th</option>
+<option>Diploma</option>
+<option>Undergraduate</option>
+<option>Postgraduate</option>
+<option>Other</option>
+</select>
+
+<label>Category (Optional)</label>
+<select id="profileCategory">
+<option value="">Prefer not to specify</option>
+<option>General</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>Other</option>
+</select>
+
+<label>Age</label>
+<input id="profileAge" type="number" min="1" max="120" required>
+
+<label>District</label>
+<input id="profileDistrict" type="text" required>
+
+<label>Annual Family Income (₹)</label>
+<input id="profileIncome" type="number" min="0" required>
+
+<label>Employment Status</label>
+<select id="profileEmployment" required>
+<option value="">Select employment status</option>
+<option>Student</option>
+<option>Employed</option>
+<option>Unemployed</option>
+<option>Self-employed</option>
+</select>
+
+<div class="button-row">
+<button class="primary" type="submit">Save Profile</button>
+<button class="secondary" type="button" onclick="showPage('home')">Cancel</button>
+</div>
+</form>
+
+<div class="info-box">
+Your profile is stored in this browser on this device.
+</div>
+</div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section id="eligibility" class="page">
+<div class="card form-card">
+<h2>Eligibility Checker</h2>
+<p class="description" id="selectedFeature"></p>
+
+<div class="info-box">
+<h3>Use Saved Eligibility</h3>
+<p>Continue using your saved profile details.</p>
+<button class="primary" onclick="useSavedProfile()">Use Saved Profile</button>
+</div>
+
+<div class="info-box">
+<h3>New Eligibility</h3>
+<p>Enter different details to explore support options.</p>
+<button class="primary" onclick="showPage('details')">Enter New Details</button>
+</div>
+
+<button class="secondary" onclick="showPage('home')">Back to Home</button>
+</div>
+</section>
+
+<!-- NEW DETAILS -->
+<section id="details" class="page">
+<div class="card form-card">
+<h2>Enter Your Details</h2>
+<p class="description">Provide your information to continue.</p>
+
+<form id="eligibilityForm">
+
+<label>Full Name</label>
+<input id="newName" type="text" required>
+
+<label>State</label>
+<select id="newState" required>
+<option value="">Select your state</option>
+<option>Karnataka</option>
+<option>Andhra Pradesh</option>
+<option>Telangana</option>
+<option>Tamil Nadu</option>
+<option>Kerala</option>
+<option>Maharashtra</option>
+<option>Other</option>
+</select>
+
+<label>Education Level</label>
+<select id="newEducation" required>
+<option value="">Select education</option>
+<option>School</option>
+<option>PUC / 12th</option>
+<option>Diploma</option>
+<option>Undergraduate</option>
+<option>Postgraduate</option>
+<option>Other</option>
+</select>
+
+<label>Category (Optional)</label>
+<select id="newCategory">
+<option value="">Prefer not to specify</option>
+<option>General</option>
+<option>OBC</option>
+<option>SC</option>
+<option>ST</option>
+<option>Other</option>
+</select>
+
+<label>Age</label>
+<input id="newAge" type="number" min="1" max="120" required>
+
+<label>District</label>
+<input id="newDistrict" type="text" required>
+
+<label>Annual Family Income (₹)</label>
+<input id="newIncome" type="number" min="0" required>
+
+<label>Employment Status</label>
+<select id="newEmployment" required>
+<option value="">Select employment status</option>
+<option>Student</option>
+<option>Employed</option>
+<option>Unemployed</option>
+<option>Self-employed</option>
+</select>
+
+<div class="button-row">
+<button class="primary" type="submit">Check Details</button>
+<button class="secondary" type="button" onclick="showPage('eligibility')">Back</button>
+</div>
+</form>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="page">
+<div class="card form-card">
+<span class="tag">Profile Information</span>
+<h2>Your Eligibility Details</h2>
+<p class="description">Review the information you entered.</p>
+
+<div id="resultDetails"></div>
+
+<div class="info-box">
+<strong>Important:</strong>
+These details are displayed for your reference.
+Actual scheme eligibility must be checked against the latest official guidelines.
+</div>
+
+<div class="button-row">
+<button class="primary" onclick="openFeatureContent()">Continue</button>
+<button class="secondary" onclick="showPage('eligibility')">Back</button>
+</div>
+</div>
+</section>
+
+<!-- FEATURE CONTENT -->
+<section id="featureContent" class="page">
+<div class="card">
+<h2 class="section-title" id="featureHeading">Explore Information</h2>
+<p id="featureDescription"></p>
+
+<div class="info-box">
+<h3>Available Information</h3>
+<p id="featureInfo"></p>
+</div>
+
+<button class="primary" onclick="showPage('eligibility')">Check Another Profile</button>
+<button class="secondary" onclick="showPage('home')">Home</button>
+</div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section id="chatbot" class="page">
+
+<div class="card ai-card">
+
+<div class="ai-header">
+  <div class="ai-icon">🤖</div>
+  <div>
+    <h2>Sahayata AI</h2>
+    <p><span class="online"></span>Student Support Assistant</p>
+  </div>
+</div>
+
+<div class="chat-area" id="chatArea">
+
+<div class="chat-message bot-message">
+<span class="message-label">Sahayata AI</span>
+Hello! Welcome to Sahayata.
+
+I can help you with educational support, government schemes, employment opportunities and general student queries.
+
+What would you like to know today?
+</div>
+
+</div>
+
+<div class="suggestions">
+<p>Suggested questions</p>
+<div class="suggestion-list">
+
+<button class="suggestion"
+onclick="askSuggestion('What scholarships are available for students?')">
+🎓 Scholarships
+</button>
+
+<button class="suggestion"
+onclick="askSuggestion('Tell me about Karnataka government schemes.')">
+🏛️ Government Schemes
+</button>
+
+<button class="suggestion"
+onclick="askSuggestion('How can I find internships?')">
+💼 Internships
+</button>
+
+<button class="suggestion"
+onclick="askSuggestion('Explain eligibility requirements.')">
+📋 Eligibility Help
+</button>
+
+</div>
+</div>
+
+<form id="chatForm" class="chat-input-area">
+<input id="chatInput" type="text"
+placeholder="Ask Sahayata anything..." required>
+<button class="send-btn" type="submit">Send ➤</button>
+</form>
+
+<div class="ai-note">
+AI responses will be connected through a secure backend.
+Always verify scheme information using official sources.
+</div>
+
+</div>
+
+<div style="text-align:center">
+<button class="secondary" onclick="showPage('home')">← Back to Home</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 Sahayata | Student Support Portal
+<br>
+A student project prototype. Not an official government website.
+</footer>
+
+<script>
+
+let currentDetails = null;
+let selectedFeatureName = "";
+
+function showPage(pageId) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const page = document.getElementById(pageId);
+
+  if(page) {
+    page.classList.add("active");
+    window.scrollTo(0,0);
+  }
+}
+
+function openFeature(feature) {
+  selectedFeatureName = feature;
+
+  if(feature === "AI Chatbot") {
+    showPage("chatbot");
+    return;
+  }
+
+  showPage("eligibility");
+
+  document.getElementById("selectedFeature").textContent =
+    "Selected service: " + feature +
+    ". Choose Saved Eligibility or New Eligibility.";
+}
+
+function getProfileFromForm(prefix) {
+  return {
+    name:document.getElementById(prefix+"Name").value.trim(),
+    state:document.getElementById(prefix+"State").value,
+    education:document.getElementById(prefix+"Education").value,
+    category:document.getElementById(prefix+"Category").value,
+    age:document.getElementById(prefix+"Age").value,
+    district:document.getElementById(prefix+"District").value.trim(),
+    income:document.getElementById(prefix+"Income").value,
+    employment:document.getElementById(prefix+"Employment").value
+  };
+}
+
+document.getElementById("profileForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+
+  try {
+    localStorage.setItem(
+      "sahayataProfile",
+      JSON.stringify(getProfileFromForm("profile"))
+    );
+
+    alert("Profile saved successfully!");
+    showPage("home");
+  } catch(error) {
+    alert("Unable to save profile.");
+  }
+});
+
+function getSavedProfile() {
+  try {
+    return JSON.parse(localStorage.getItem("sahayataProfile"));
+  } catch(error) {
+    return null;
+  }
+}
+
+function useSavedProfile() {
+  const profile = getSavedProfile();
+
+  if(!profile) {
+    alert("Please create your profile first.");
+    showPage("profile");
+    return;
+  }
+
+  currentDetails = profile;
+  displayResults();
+}
+
+document.getElementById("eligibilityForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+  currentDetails = getProfileFromForm("new");
+  displayResults();
+});
+
+function displayResults() {
+  if(!currentDetails) return;
+
+  const details = [
+    ["Full Name",currentDetails.name],
+    ["State",currentDetails.state],
+    ["Education",currentDetails.education],
+    ["Category",currentDetails.category || "Not specified"],
+    ["Age",currentDetails.age],
+    ["District",currentDetails.district],
+    ["Annual Family Income","₹"+Number(currentDetails.income).toLocaleString("en-IN")],
+    ["Employment Status",currentDetails.employment]
+  ];
+
+  const container = document.getElementById("resultDetails");
+  container.innerHTML = "";
+
+  details.forEach(([label,value]) => {
+    const item = document.createElement("div");
+    item.className = "result-item";
+
+    const strong = document.createElement("strong");
+    strong.textContent = label+": ";
+
+    const span = document.createElement("span");
+    span.textContent = value ?? "";
+
+    item.appendChild(strong);
+    item.appendChild(span);
+    container.appendChild(item);
+  });
+
+  showPage("results");
+}
+
+function openFeatureContent() {
+  const descriptions = {
+    "Educational Support":
+    "Explore scholarships, educational assistance and student support information.",
+
+    "Government Scheme Finder":
+    "Explore central and state government schemes.",
+
+    "Employment Opportunities":
+    "Explore jobs, internships and skill development programmes."
+  };
+
+  const info = {
+    "Educational Support":
+    "Scholarships, fee assistance and educational support programmes can be listed here after adding verified information.",
+
+    "Government Scheme Finder":
+    "Central and Karnataka government schemes can be listed here with eligibility conditions and official application links.",
+
+    "Employment Opportunities":
+    "Job notifications, internships and skill development programmes can be listed here."
+  };
+
+  document.getElementById("featureHeading").textContent = selectedFeatureName;
+  document.getElementById("featureDescription").textContent =
+    descriptions[selectedFeatureName] || "";
+
+  document.getElementById("featureInfo").textContent =
+    info[selectedFeatureName] || "";
+
+  showPage("featureContent");
+}
+
+/* AI ASSISTANT FRONTEND */
+
+document.getElementById("chatForm").addEventListener("submit",function(e) {
+  e.preventDefault();
+  sendMessage();
+});
+
+function addMessage(text,type) {
+  const area = document.getElementById("chatArea");
+  const message = document.createElement("div");
+
+  message.className = "chat-message " +
+    (type === "user" ? "user-message" : "bot-message");
+
+  const label = document.createElement("span");
+  label.className = "message-label";
+  label.textContent = type === "user" ? "You" : "Sahayata AI";
+
+  const content = document.createElement("div");
+  content.textContent = text;
+
+  message.appendChild(label);
+  message.appendChild(content);
+  area.appendChild(message);
+
+  area.scrollTop = area.scrollHeight;
+}
+
+function askSuggestion(question) {
+  document.getElementById("chatInput").value = question;
+  sendMessage();
+}
+
+async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const question = input.value.trim();
+
+  if(!question) return;
+
+  addMessage(question,"user");
+  input.value = "";
+
+  const profile = getSavedProfile();
+
+  /*
+    BACKEND CONNECTION WILL BE ADDED HERE.
+
+    Example:
+    const response = await fetch("YOUR_BACKEND_API/chat", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:question,
+        profile:profile
+      })
+    });
+
+    const data = await response.json();
+    addMessage(data.answer,"bot");
+  */
+
+  addMessage(
+    "Your question has been received. The genuine AI service is not connected yet. The next development step is connecting Sahayata to a secure AI backend." +
+    (profile ? "\n\nA saved profile was found in this browser and can be used after secure backend integration." : "\n\nYou can create a profile to enable profile-based assistance after integration."),
+    "bot"
+  );
+}
+
+</script>
+
+</body>
+</html>
